@@ -1,0 +1,18 @@
+name: Publicar version
+on:
+  push:
+    branches: [publicar-1.0.2]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release v1.0.2 with the installer files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.0.2 release/Barberos-Plus-Setup-1.0.2.exe release/Barberos-Plus-Setup-1.0.2.exe.blockmap release/latest.yml \
+            --repo "$GITHUB_REPOSITORY" --target main --title "Barberos+ 1.0.2" --latest \
+            --notes "Prueba gratis de 48 horas, seriales demo y seriales de la app web / Free 48-hour trial, demo serials and web-app serials"
